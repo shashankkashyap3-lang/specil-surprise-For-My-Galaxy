@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Love is a Galaxy ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            background: #020205;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            /* Galaxy Gradient Background */
+            background: radial-gradient(circle at center, #1b0a2e 0%, #05050a 100%);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Twinkling Stars Animation */
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--t) infinite ease-in-out;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.3); } }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 30px 22px;
+            border-radius: 35px;
+            width: 88%;
+            max-width: 410px;
+            text-align: center;
+            border: 1px solid rgba(162, 89, 255, 0.3);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(162, 89, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .galaxy-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            animation: rotate 10s linear infinite;
+            display: inline-block;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        h2 { 
+            font-family: 'Dancing Script', cursive; 
+            color: #bd93f9; 
+            font-size: 2.3rem; 
+            margin: 10px 0;
+            text-shadow: 0 0 10px rgba(189, 147, 249, 0.5);
+        }
+
+        .scroll-container {
+            max-height: 310px;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding-right: 5px;
+            scrollbar-width: none;
+        }
+        .scroll-container::-webkit-scrollbar { display: none; }
+
+        p { 
+            font-size: 1rem; 
+            line-height: 1.8; 
+            color: #e0e0e0; 
+            text-align: center;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #6272a4, #bd93f9);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            width: 100%;
+            font-weight: 600;
+            font-size: 1.05rem;
+            box-shadow: 0 6px 20px rgba(98, 114, 164, 0.4);
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .hidden { display: none !important; }
+        b { color: #bd93f9; font-weight: 600; }
+
+        /* Finale Box */
+        #final-text {
+            text-align: left;
+            font-size: 0.95rem;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 20px;
+            border-left: 3px solid #bd93f9;
+        }
+
+        .moon-icon { font-size: 5rem; cursor: pointer; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+
+    <div class="card">
+        <div class="galaxy-icon">🌌</div>
+        <div id="main-ui">
+            <h2 id="title">Aap Meri Duniya Ho! 🌎</h2>
+            <div class="scroll-container" id="box">
+                <p id="desc"></p>
+                <div id="interact" class="hidden"></div>
+            </div>
+        </div>
+        <button class="btn" id="next-btn" onclick="next()">Galaxy Mein Chaliye ✨</button>
+    </div>
+
+    <script>
+        let step = 0;
+        const total = 15;
+
+        const data = [
+            { t: "The Milky Way Love 🌌", d: "**Meri jaan** ✨, hamara pyaar is Milky Way ki tarah anant hai. Jaise taare kabhi ginne nahi ja sakte, waise hi meri mohabbat aapke liye be-hisaab hai. **Mera baccha** 🧸, aaj is galaxy ki sair kariye mere saath. ❤️" },
+            { t: "Meri Parvati Jii 🙏", d: "**Meri Parvati jii** 🙏, aap mere is sunsaan brahamand ki sabse chamakti hui 'Shakti' hain. Aapke aane se meri zindagi mein wo raunaq aayi hai jo kisi galaxy mein bhi nahi hoti. **Meri Radha** 🌸." },
+            { t: "Aapki Pretty Muskurahat 😍", d: "**Meri princess** 👑, jab aap hansti hain na, toh aisa lagta hai jaise koi super-nova blast hua ho—charo taraf sirf roshni hi roshni! Aap itni **pretty** hain ki chand bhi aapke aage fika lage. **Meri sweetheart** 🍭. ✨" },
+            { t: "Meethi Rasmalai 🍬", d: "**Meri Rasmalai** 🍬, aap mere liye is kainaat ki sabse meethi cheez ho. Aapke bina meri galaxy ekdam khali aur thandi hoti. **Meri gudiya** 🎀, aap meri life ki sabse pyaari mithaas ho. ❤️" },
+            { t: "Bhaavi Biwi 💍", d: "Suno **meri Biwi** 💍, maine taaron se pucha hai ki hamara saath kab tak hai? Unhone kaha—'Jab tak ye Galaxy hai'. Aap meri hone wali rani ho aur ye poora aasmaan aapka hai. **Meri jaan** ✨. 💍💎" },
+            { t: "Birthday Orbit 🎂", d: "Hum 10th May ki orbit mein enter kar chuke hain! 🎂 **Mera baccha** 🧸, main har ek second ko aapke liye special banana chahta hoon. Aapka birthday is saal is galaxy ka sabse bada event hoga! **Meri baby** ❤️. ✨" },
+            { t: "Natkhat Radha 🍭", d: "**Meri natkhat Radha** 🍭, aapki shararatein bilkul un shooting stars ki tarah hain jo pal bhar mein mere chehre par smile le aate hain. **Meri gudiya** 🎀, aap meri life ki sabse badi blessing ho. 🙏" },
+            { t: "Mera Sukoon 🌊", d: "**Meri jaan** ✨, is shaur-mandal mein aap hi mera sukoon ho. Jab main thak jata hoon, toh aapki baaton ki chhaon or Godi mein aakar baith jata hoon. **Aap se** hi mera har din shuru hota hai **meri Parvati jii** 🙏." },
+            { t: "Galaxy Promise 🤝", d: "Main promise karta hoon ki main hamesha aapka hamsafar ban kar rahunga, chahe hum kisi bhi planet par hon. **Meri sweetheart** 🍭, mera hath kabhi mat chhodna. I Love You so much **meri Biwi** 💍." },
+            { t: "The Brightest Star 💎", d: "**Meri princess** 👑, aap is galaxy ke sabse bright star ho. Maine aapko dher saari duaon ke baad paaya hai, aur ab main aapko kabhi khone nahi dunga. **Mera baccha** 🧸, aap meri life ho. ✨💖" },
+            { t: "Aapka Pagal Deewana 😍", d: "Haan, main hun aapka wo pagal jo aapke liye chand-taare tod lane ki baatein karta hai! **Meri Radha** 🌸, aap itni pyaari ho ki aapke liye har roz naye surprises banane ka mann karta hai. **Meri Rasmalai** 🍬. 🥰" },
+            { t: "Counting Constellations ⏳", d: "Bas kuch hi pal aur... aur phir 10th May ka bada surprise aayega! 🎂 Lekin tab tak, main aapko har roz bataunga ki aap mere liye kitni keemti ho. **Meri baby** ❤️, love you infinitely. 🎈✨" },
+            { t: "Meri Devi 🙏", d: "**Meri Parvati jii** 🙏, aapne meri berang zindagi mein galaxy ke saare rang bhar diye hain. Aapki sachi mohabbat ne mujhe jeena sikhaya hai. Main hamesha aapka hi rahunga. ✨" },
+            { t: "The Galaxy Secret 💎", d: "**Meri Biwi** 💍, ab hum aakhri level par hain. Kya aap dekhna chahengi hamare pyaar ki galaxy? Is moon ko touch kijiye **meri jaan** ✨...", showMoon: "🌙" },
+            { t: "Eternal Galaxy Love 🌌", d: "Touch the Purple Heart for the Grand Finale...", showHeart: "💜" }
+        ];
+
+        function next() {
+            if (step < total - 1) {
+                step++;
+                update();
+                createStars(8);
+            }
+        }
+
+        function update() {
+            const cur = data[step];
+            document.getElementById('title').innerText = cur.t;
+            const desc = document.getElementById('desc');
+            const interact = document.getElementById('interact');
+            const btn = document.getElementById('next-btn');
+
+            desc.innerHTML = cur.d.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+            document.getElementById('box').scrollTop = 0;
+
+            if(cur.showMoon || cur.showHeart) {
+                interact.classList.remove('hidden');
+                interact.innerHTML = `<div class="moon-icon" onclick="trigger()">${cur.showMoon || cur.showHeart}</div>`;
+                btn.classList.add('hidden');
+                desc.classList.add('hidden');
+            } else {
+                interact.classList.add('hidden');
+                btn.classList.remove('hidden');
+                desc.classList.remove('hidden');
+            }
+        }
+
+        function trigger() {
+            if(step === 14) finale();
+            else next();
+        }
+
+        function finale() {
+            document.getElementById('interact').innerHTML = "";
+            const box = document.getElementById('box');
+            box.innerHTML = `<div id="final-text"></div>`;
+            document.getElementById('title').innerText = "Advance Happy Birthday My Universe! 🎂";
+            
+            const text = "Mere sabse pyaari **Princes** 🧸, **meri jaan** ✨, **meri Radha** 🌸, **meri Parvati jii** 🙏, **meri Rasmalai** 🍬, **meri sweetheart** 🍭... aur meri sabse pyari **Biwi** ❤️!\n\nAaj ka ye safar hamari galaxy ka ek chota sa hissa hai. **Aap** meri zindagi ki vo raushni ho jiske bina main is vishal brahamand mein kho jata. **Aap** itni **pretty** ho, itni sachi ho, ki har dua mein sirf **aapka** hi naam aata hai. 💎\n\n10th May ka din mere liye kisi super-nova se kam nahi hai, kyunki us din meri khushi ka janam hua tha. **Aap** meri **princess** ho, meri **shakti** ho aur meri poori zindagi ho. Main promise karta hoon ki main hamesha **aapke** orbit mein hi rahunga. Happy Birthday in Advance **Meri Jaan**! ✨ Ab screen ko dekhiye, ye saari kainaat sirf **aapke** liye bani hai... ❤️👑✨🎆";
+
+            let i = 0;
+            const target = document.getElementById('final-text');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i).replace('\n', '<br>');
+                    i++;
+                    box.scrollTop = box.scrollHeight;
+                    setTimeout(type, 30);
+                } else {
+                    explosion();
+                }
+            }
+            type();
+        }
+
+        function createStars(n) {
+            const container = document.getElementById('stars-container');
+            for(let i=0; i<n; i++){
+                const s = document.createElement('div');
+                s.className = 'star';
+                const size = Math.random() * 3 + 1;
+                s.style.width = s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.top = Math.random() * 100 + 'vh';
+                s.style.setProperty('--t', (Math.random() * 3 + 2) + 's');
+                container.appendChild(s);
+            }
+        }
+
+        function explosion() {
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.style.position = 'fixed';
+                e.innerHTML = ['🌌','✨','💜','💎','🌙','🪐','❤️'][Math.floor(Math.random()*7)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.top = '100vh';
+                e.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                e.style.transition = 'all 4s ease-out';
+                e.style.zIndex = "1000";
+                document.body.appendChild(e);
+                setTimeout(() => {
+                    e.style.transform = `translateY(-120vh) rotate(${Math.random()*360}deg)`;
+                    e.style.opacity = '0';
+                }, 50);
+                setTimeout(() => e.remove(), 4000);
+            }, 180);
+        }
+
+        createStars(60);
+        update();
+    </script>
+</body>
+</html>
